@@ -142,6 +142,36 @@
       line-height: 1.4;
     }
 
+    /* Slide com arte vertical (ex.: Boas Festas): arte inteira ao lado do texto */
+    .slide-arte .slide-arte-fundo {
+      position: absolute;
+      inset: 0;
+      filter: blur(25px) brightness(0.45);
+      transform: scale(1.15);
+    }
+
+    .slide-arte .carousel-caption {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      max-width: 1000px;
+      height: 100%;
+      padding: 1.5rem 0;
+    }
+
+    .slide-arte .slide-arte-img {
+      width: auto;
+      height: 100%;
+      max-height: 620px;
+      flex-shrink: 0;
+      object-fit: contain;
+      filter: none;
+      transform: none;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
     .btn-modern {
       background: linear-gradient(45deg, #dc3545, #e85a6b);
       border: none;
@@ -264,6 +294,26 @@
       height: 250px;
       object-fit: cover;
       width: 100%;
+    }
+
+    /* Mostra a arte vertical inteira no card, sem cortar */
+    .service-card .card-arte {
+      position: relative;
+      overflow: hidden;
+      height: 250px;
+    }
+
+    .service-card .card-arte img {
+      position: relative;
+      object-fit: contain;
+    }
+
+    .service-card .card-arte .card-arte-fundo {
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      filter: blur(15px);
+      transform: scale(1.15);
     }
 
     .service-card .card-body {
@@ -418,6 +468,31 @@
         transform: scale(1.02);
       }
 
+      .slide-arte .carousel-caption {
+        flex-direction: column;
+        gap: 0.75rem;
+        width: 75%;
+        padding: 1rem 0;
+      }
+
+      .slide-arte .slide-arte-img {
+        height: auto;
+        flex: 1 1 0;
+        min-height: 0;
+        max-width: 100%;
+        border-radius: 8px;
+      }
+
+      .slide-arte .carousel-caption h5 {
+        font-size: 1.5rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .slide-arte .carousel-caption p {
+        font-size: 0.95rem;
+        margin-bottom: 0.75rem;
+      }
+
       .carousel-control-prev,
       .carousel-control-next {
         width: 40px;
@@ -511,14 +586,17 @@
     <div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel" data-bs-interval="5000">
       <div class="carousel-inner">
         
-        <div class="carousel-item active">
-          <img src="outubro.png" alt="Outubro - Mês Rosa!">
+        <div class="carousel-item slide-arte active">
+          <img src="boasfestas.webp" alt="" class="slide-arte-fundo">
           <div class="carousel-caption">
-            <h5>Outubro: Mês Rosa!</h5>
-            <p>Neste mês de conscientização, cuidar da saúde é um ato de amor e proteção.</p>
-            <button type="button" class="btn btn-modern" onclick="scrollToSection('servico1')">
-              Saiba Mais
-            </button>
+            <img src="boasfestas.webp" alt="Boas Festas! Feliz 2027 - Equipe Popeye Corretora de Seguros" class="slide-arte-img">
+            <div>
+              <h5>Boas Festas!</h5>
+              <p>Que 2027 chegue com saúde, paz e muita proteção para você e sua família.</p>
+              <button type="button" class="btn btn-modern" onclick="scrollToSection('servico1')">
+                Saiba Mais
+              </button>
+            </div>
           </div>
         </div>
         
@@ -616,10 +694,13 @@
       <div class="row">
         <div class="col-lg-4 col-md-6 fade-in">
           <div id="servico1" class="service-card">
-            <img src="outubro1.jpg" alt="Outubro - Mês Rosa!">
+            <div class="card-arte">
+              <img src="boasfestas.webp" alt="" class="card-arte-fundo">
+              <img src="boasfestas.webp" alt="Boas Festas! Feliz 2027 - Equipe Popeye Corretora de Seguros">
+            </div>
             <div class="card-body">
-              <h5>Outubro - Mês Rosa!</h5>
-              <p>Outubro é marcado pelo Outubro Rosa, uma campanha que reforça a importância da prevenção e do cuidado com a saúde da mulher. Na <b>Popeye Seguros</b>, acreditamos que proteger a vida vai muito além de momentos de emergência — é valorizar cada detalhe, cada escolha e cada cuidado diário. Assim como a campanha nos inspira a cuidar da saúde, nossos seguros existem para trazer segurança e tranquilidade em todas as fases da vida. Neste mês, celebre a força, a prevenção e a proteção daquilo que mais importa: a vida.</p>
+              <h5>Boas Festas e Feliz 2027!</h5>
+              <p>Mais um ano chega ao fim, e a <b>Popeye Seguros</b> agradece a você, cliente e parceiro, pela confiança. Que o Natal seja de união e alegria ao lado de quem você ama, e que 2027 venha com saúde, paz, conquistas e muita tranquilidade. No novo ano, seguimos juntos, protegendo o que mais importa para você. Boas festas!</p>
               <a href="#contato" class="btn btn-modern">Falar com um Corretor</a>
             </div>
           </div>
@@ -738,11 +819,11 @@
             
             <div class="contact-info">
               <i class="fas fa-phone"></i>
-              <span>(19) 98902-0702</span>
+              <span>(19) 99738-5967</span>
             </div>
 
             <div class="social-links">
-              <a href="https://api.whatsapp.com/send?phone=5519989020702" class="social-link whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <a href="https://api.whatsapp.com/send?phone=5519997385967" class="social-link whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp">
                 <i class="fab fa-whatsapp"></i>
               </a>
               <a href="https://www.facebook.com/popeyeseguros" class="social-link facebook" target="_blank" rel="noopener" aria-label="Facebook">
